@@ -1,0 +1,51 @@
+# Movie Dataset Exploratory Data Analysis (EDA)
+
+## Project Summary
+
+This project performs an Exploratory Data Analysis (EDA) on the "TMDB 5000 Movie Dataset." The main goal of this project is to clean, explore, and visualize the data to discover the patterns and insights about the film industry.
+
+## Key Questions
+
+This analysis set out to answer the following questions:
+1.  What are the most common movie genres?
+2.  What are the most *profitable* genres (in terms of both raw profit and ROI)?
+3.  Is there a correlation between a movie's `budget` and its `revenue`?
+4.  Does a higher `budget` lead to a higher `vote_average` (rating)?
+5.  What has been the trend of movie `runtime` (duration) over the last 20 years?
+
+## Analysis Workflow
+
+1.  **Data Loading & Inspection:** Loaded the `tmdb_5000_movies.csv` file.
+2.  **Data Cleaning:**
+    * **JSON Parsing:** Wrote a custom function to parse the JSON-formatted `genres` and `keywords` columns. This action converted messy strings like `[{"id": 28, "name": "Action"}]` into clean lists like `['Action']`.
+    * **Handling "Hidden" Missing Data:** Identified that few movies had a `budget` or `revenue` of $0. These were not valid entries and were treated as missing data.
+    * **Filtering:** Replaced all $0 values in `budget` and `revenue` with `np.nan` and then dropped those rows to create a clean dataset of 3,229 valid films.
+    * **Date/Time Conversion:** Converted the `release_date` column into a proper `datetime` object to extract the `release_year`.
+3.  **Feature Engineering:**
+    * Created a `profit` column (`revenue` - `budget`).
+    * Created an `roi` (Return on Investment) column (`profit` / `budget`) for a fairer comparison of profitability.
+4.  **Analysis & Visualization:**
+    * **Genre Analysis:** "Exploded" the `genres_list` to count the most common genres. Then, grouped by genre to calculate the **median profit** and **median ROI** for each.
+    * **Correlation Analysis:** Created scatter plots to visualize the relationship and calculate the Pearson correlation between `budget` vs. `revenue` and `budget` vs. `vote_average`.
+    * **Time-Series Analysis:** Grouped data by `release_year` and calculated the median `runtime`, then plotted this as a line chart to observe trends over time.
+
+## Key Findings & Insights
+
+This analysis uncovered several key insights into the movie business:
+
+### 1. Most Common vs. Most Profitable Genres
+There is a major difference between the films that *get made* and the films that *make money efficiently*.
+
+* **Most Common Genres:** The most frequently produced genres are **Drama**, **Comedy**, **Thriller**, and **Action**.
+* **Highest Profit (Median $):** The genres that bring in the most raw cash are **Animation**, **Family**, **Adventure**, and **Fantasy**.
+* **Highest ROI (Median %):** The most *efficient* genres (highest return on investment) are **Documentary**, **Music**, **Horror**, and **Animation**.
+
+### 2. Money Makes Money (But Not Good Ratings)
+
+* **Budget vs. Revenue (Correlation: 0.71):**
+    There is a **strong positive correlation** between a film's budget and its revenue. This indicates that, generally, spending more money (e.g., on marketing, effects, talent) is linked to higher box office returns.
+* **Budget vs. Rating (Correlation: -0.03):**
+    There is **zero correlation** between a film's budget and its average rating. This is a critical insight: spending more money does **not** guarantee that the audience will like the film.
+
+### 3. Films Are Getting Slightly Longer
+By analyzing the median runtime of films released from 1996 to 2016, a slight upward trend is visible. While fluctuating year-to-year, the overall 20-year trend line shows that movies are, on average, becoming slightly longer.
